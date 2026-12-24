@@ -4,17 +4,18 @@
 #include <zlib.h>
 
 #define ROOT "sdmc:/switch/"
+#define GM_ROOT ROOT "MegamixNX/games/"
 #define ROKKO_NRO ROOT "Rokko_Chan/RokkoChan.nro"
 #define PREF ROOT "MegaManFanLegacy/menu.cfg"
 #define W 1280
 #define H 720
 static const char *games[]={
  ROOT "Mega Man W/Mega Man W.nro", ROOT "mmu_recomp/mmu_recomp.nro",
- ROOT "MMRF/MMRF.nro", ROOT "MMSFR/MMSFR.nro", ROOT "RockNRoll/RockNRoll.nro",
+ GM_ROOT "MMRF/MMRF.nro", GM_ROOT "MMSFR/MMSFR.nro", ROOT "RockNRoll/RockNRoll.nro",
  ROKKO_NRO,
- ROOT "MegaMan Fan legacy Collection/MegaMet.nro", ROOT "MaGMML1R/MaGMML1R.nro",
- ROOT "MaGMML2/MaGMML2.nro", ROOT "MaGMML3/MaGMML3.nro",
- ROOT "MaGMMLEZ/MaGMMLEZ.nro", ROOT "MaG48HMML/MaG48HMML.nro"
+ GM_ROOT "MegaMet/MegaMet.nro", GM_ROOT "MaGMML1R/MaGMML1R.nro",
+ GM_ROOT "MaGMML2/MaGMML2.nro", GM_ROOT "MaGMML3/MaGMML3.nro",
+ GM_ROOT "MaGMMLEZ/MaGMMLEZ.nro", GM_ROOT "MaG48HMML/MaG48HMML.nro"
 };
 enum {N=sizeof(games)/sizeof(*games)};
 
@@ -65,6 +66,19 @@ static bool valid(const char *path){
  u8 h[32];bool ok=fread(h,1,sizeof(h),f)==sizeof(h)&&!memcmp(h+16,"NRO0",4);
  fclose(f);return ok;
 }
+// Prefer the runner next to data.win. Older cards can upgrade one game at a time.
+static const char *runner_path(const char *path){
+ if(valid(path))return path;
+ if(strncmp(path,GM_ROOT,sizeof(GM_ROOT)-1))return NULL;
+ const char *relative=path+sizeof(GM_ROOT)-1;
+ static char legacy[128];
+ if(strlen(relative)+sizeof(ROOT)>sizeof(legacy))return NULL;
+ if(!strcmp(relative,"MegaMet/MegaMet.nro"))
+  return valid(ROOT "MegaMan Fan legacy Collection/MegaMet.nro")?
+   ROOT "MegaMan Fan legacy Collection/MegaMet.nro":NULL;
+ snprintf(legacy,sizeof legacy,"%s%s",ROOT,relative);
+ return valid(legacy)?legacy:NULL;
+}
 // FlashNX accepts the SWF as argv[1]. Leave its global library setting alone.
 static const char *rokko_swf(void){
  static const char *paths[]={ROOT "Rokko_Chan/RokkoChan.swf","sdmc:/flashnx/RokkoChan.swf"};
@@ -112,8 +126,8 @@ int main(void){
    if(!stars)msg=2;
    else do{pos=(pos+1)%N;}while(!(stars&(1u<<pos)));
   }else if(k&HidNpadButton_A){
-   const char *path=games[pos];
-   if(!valid(path))msg=0;
+   const char *path=runner_path(games[pos]);
+   if(!path)msg=0;
    else if(!envHasNextLoad())msg=1;
    else{
     const char *swf=!strcmp(path,ROKKO_NRO)?rokko_swf():NULL;
