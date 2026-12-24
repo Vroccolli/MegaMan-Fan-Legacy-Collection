@@ -38,9 +38,6 @@ Copy the **contents** of each extracted game folder into the matching path below
 | [Make a Good Mega Man Level: Episode Zero](https://magmmlcontest.com/episodeZero.php) | `/switch/MegamixNX/games/MaGMMLEZ/` |
 | [Make a Good 48 Hour Mega Man Level](https://magmmlcontest.com/48h.php) | `/switch/MegamixNX/games/MaG48HMML/` |
 
-### Upgrading from v1.1.0
-
-Copy the new launcher and the eight GameMaker NROs into their matching SD folders. Leave your game data and settings in place. After testing, you can remove the old duplicate NROs from the top-level game folders under `/switch/` and delete those folders if empty. The old Mega Met runner was in `/switch/MegaMan Fan legacy Collection/`. Keep `/switch/MegaManFanLegacy/` for the collection launcher.
 
 ### GameMaker saves
 
