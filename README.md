@@ -2,6 +2,18 @@
 
 Copy **switch** to the root of your SD card. Merge folders and keep your existing saves. All 13 NROs are included. Click a game below to find its original files. Use the Windows version where available.
 
+## Shared controls across all 12 games
+
+The collection uses the same two action buttons in every game, so you can switch games without relearning the basics.
+
+| Switch button | In-game action |
+| --- | --- |
+| **B** | Jump |
+| **Y** | Attack or shoot |
+| **Hold Y**, then release | Charge and fire when the game and equipped weapon support it |
+
+Keep the included controller profiles and the original in-game bindings for this layout. Menu controls and special moves vary by game.
+
 ## Game files
 
 | Game website | SD card folder | What to put there |
