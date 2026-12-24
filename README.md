@@ -1,4 +1,10 @@
-# Mega Man Fan Legacy Collection for Nintendo Switch
+<img align="left" src="source/FanLauncher/icon.jpg" width="112" height="112" alt="Winking Mega Man on a blue cartridge">
+
+# Mega Man Fan Legacy Collection
+
+**Nintendo Switch homebrew** · [Download the latest release](https://github.com/Vroccolli/MegaMan-Fan-Legacy-Collection/releases/latest) · [Credits](CREDITS.md)
+
+<br clear="left">
 
 Copy the **switch** folder to the root of your SD card. Merge folders and keep your existing saves. All 13 NROs are included. Click a game below to find its original files. Use the Windows version where available.
 
