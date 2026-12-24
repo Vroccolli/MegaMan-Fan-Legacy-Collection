@@ -4,13 +4,14 @@
 #include <zlib.h>
 
 #define ROOT "sdmc:/switch/"
+#define ROKKO_NRO ROOT "Rokko_Chan/RokkoChan.nro"
 #define PREF ROOT "MegaManFanLegacy/menu.cfg"
 #define W 1280
 #define H 720
 static const char *games[]={
  ROOT "Mega Man W/Mega Man W.nro", ROOT "mmu_recomp/mmu_recomp.nro",
  ROOT "MMRF/MMRF.nro", ROOT "MMSFR/MMSFR.nro", ROOT "RockNRoll/RockNRoll.nro",
- ROOT "Rokko_Chan/RokkoChan.nro",
+ ROKKO_NRO,
  ROOT "MegaMan Fan legacy Collection/MegaMet.nro", ROOT "MaGMML1R/MaGMML1R.nro",
  ROOT "MaGMML2/MaGMML2.nro", ROOT "MaGMML3/MaGMML3.nro",
  ROOT "MaGMMLEZ/MaGMMLEZ.nro", ROOT "MaG48HMML/MaG48HMML.nro"
@@ -64,6 +65,15 @@ static bool valid(const char *path){
  u8 h[32];bool ok=fread(h,1,sizeof(h),f)==sizeof(h)&&!memcmp(h+16,"NRO0",4);
  fclose(f);return ok;
 }
+// FlashNX accepts the SWF as argv[1]. Leave its global library setting alone.
+static const char *rokko_swf(void){
+ static const char *paths[]={ROOT "Rokko_Chan/RokkoChan.swf","sdmc:/flashnx/RokkoChan.swf"};
+ for(size_t i=0;i<sizeof(paths)/sizeof(*paths);i++){
+  FILE *f=fopen(paths[i],"rb");
+  if(f){fclose(f);return paths[i];}
+ }
+ return NULL;
+}
 int main(void){
  padConfigureInput(1,HidNpadStyleSet_NpadStandard);
  PadState pad;padInitializeDefault(&pad);
@@ -106,7 +116,10 @@ int main(void){
    if(!valid(path))msg=0;
    else if(!envHasNextLoad())msg=1;
    else{
-    char args[256];snprintf(args,sizeof(args),"\"%s\"",path);
+    const char *swf=!strcmp(path,ROKKO_NRO)?rokko_swf():NULL;
+    char args[256];
+    if(swf)snprintf(args,sizeof(args),"\"%s\" \"%s\"",path,swf);
+    else snprintf(args,sizeof(args),"\"%s\"",path);
     if(R_SUCCEEDED(envSetNextLoad(path,args))){save();break;}
     msg=1;
    }

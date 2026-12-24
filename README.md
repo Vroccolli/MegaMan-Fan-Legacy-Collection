@@ -1,6 +1,6 @@
 # Mega Man Fan Legacy Collection for Nintendo Switch
 
-Copy **switch** and **flashnx** to the root of your SD card. Merge folders and keep your existing saves. All 13 NROs are included. Click a game below to find its original files. Use the Windows version where available.
+Copy **switch** to the root of your SD card. Merge folders and keep your existing saves. All 13 NROs are included. Click a game below to find its original files. Use the Windows version where available.
 
 ## Game files
 
@@ -9,9 +9,11 @@ Copy **switch** and **flashnx** to the root of your SD card. Merge folders and k
 | [Mega Man W](https://jumpdashevade.itch.io/mega-man-w) | `/switch/Mega Man W/` | Add only `Mega Man W.pck` beside `Mega Man W.nro`. The package includes `cntrl.cnf`, `opt.cnf`, `player.stat` and `timetrials.stat`. **If updating, keep your existing copies of these four files** to preserve controls, settings and progress. |
 | [Mega Man Unlimited](https://gamebanana.com/mods/47641) | `/switch/mmu_recomp/game/` | Copy the contents of the Windows game folder, including `MMU.exe`, DLLs and `Assets/` with all eight `.mmu` files. Keep the included `options.xopts`. |
 | [Mega Man Rock N Roll](https://dennisengelhard.com/rock-n-roll/) | `/switch/RockNRoll/` | Copy `data.pck` from the Windows v1.3 download beside `RockNRoll.nro`. |
-| [Rokko Chan](https://king-soukutu.com/flash/rokko.html) | `/flashnx/` | Select Rokko Chan in FlashNX. Use **Import → X** to search [Flashpoint](https://flashpointarchive.org/) or supply `RokkoChan.swf` and the companion files below. |
+| [Rokko Chan](https://king-soukutu.com/flash/rokko.html) | `/switch/Rokko_Chan/` | Put `RokkoChan.swf` beside `RokkoChan.nro`. Keep the included keymap and preferences there. Select Rokko Chan in the collection to launch the SWF directly. |
 
-For a manual Rokko Chan install, put `data_enemy.swf`, `data_object.swf`, `data_sound.swf` and `data_system.swf` in `/flashnx/RokkoChan.files/swf/`.
+Put `data_enemy.swf`, `data_object.swf`, `data_sound.swf` and `data_system.swf` in `/switch/Rokko_Chan/RokkoChan.files/swf/`.
+
+The collection checks the new folder first, then `/flashnx/RokkoChan.swf`. If moving an existing install, move the SWF and its `RokkoChan.files` folder together. Opening the runner by itself or launching without either SWF opens the FlashNX library. You can use **Import → X** there to search [Flashpoint](https://flashpointarchive.org/).
 
 ## GameMaker files
 
