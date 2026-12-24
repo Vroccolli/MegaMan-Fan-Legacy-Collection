@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+    <keyboard-controls>
+        <control name="select" value="27" />
+        <control name="start" value="13" />
+        <control name="jump" value="122" />
+        <control name="fire" value="304" />
+        <control name="slide" value="308" />
+        <control name="up" value="273" />
+        <control name="down" value="274" />
+        <control name="left" value="276" />
+        <control name="right" value="275" />
+        <control name="previous-weapon" value="97" />
+        <control name="next-weapon" value="115" />
+    </keyboard-controls>
+    <joystick-controls>
+        <control name="select" value="339" />
+        <control name="start" value="340" />
+        <control name="jump" value="332" />
+        <control name="fire" value="331" />
+        <control name="slide" value="333" />
+        <control name="up" value="325" />
+        <control name="down" value="326" />
+        <control name="left" value="324" />
+        <control name="right" value="323" />
+        <control name="previous-weapon" value="335" />
+        <control name="next-weapon" value="336" />
+    </joystick-controls>
+    <options>
+        <option name="music" value="50" />
+        <option name="sfx" value="50" />
+        <option name="display" value="5" />
+        <option name="filtering" value="0" />
+        <option name="can-use-down-jump-to-slide" value="1" />
+        <option name="analog-sensibility" value="8000" />
+        <option name="vsync" value="1" />
+        <option name="use-alternate-bgm" value="1" />
+        <option name="use-omega-weapons" value="1" />
+        <option name="use-short-cutscenes" value="0" />
+    </options>
+</root>

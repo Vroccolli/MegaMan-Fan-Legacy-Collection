@@ -1,0 +1,12 @@
+*.win
+*.swf
+*.mmu
+*.stat
+*.pck
+*.exe
+*.dll
+*.ogg
+*.log
+menu.cfg
+notes.tsv
+*.zip
