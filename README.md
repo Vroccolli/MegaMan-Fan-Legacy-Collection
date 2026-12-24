@@ -9,8 +9,8 @@ The collection uses the same two action buttons in every game, so you can switch
 | Switch button | In-game action |
 | --- | --- |
 | **B** | Jump |
-| **Y** | Attack or shoot |
-| **Hold Y**, then release | Charge and fire when the game and equipped weapon support it |
+| **Y** |    Shoot & Charge (when available)     |
+|  |
 
 Keep the included controller profiles and the original in-game bindings for this layout. Menu controls and special moves vary by game.
 
