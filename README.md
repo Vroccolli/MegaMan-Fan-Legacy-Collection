@@ -24,7 +24,7 @@ Keep the included controller profiles and the original in-game bindings for this
 
 | Game website | SD card folder | What to put there |
 | --- | --- | --- |
-| [Mega Man W](https://jumpdashevade.itch.io/mega-man-w) | `/switch/Mega Man W/` | Add only `Mega Man W.pck` beside `Mega Man W.nro`. The package includes `cntrl.cnf`, `opt.cnf`, `player.stat` and `timetrials.stat`. **If updating, keep your existing copies of these four files** to preserve controls, settings and progress. |
+| [Mega Man W](https://jumpdashevade.itch.io/mega-man-w) | `/switch/Mega Man W/` | Add only `Mega Man W.pck` beside `Mega Man W.nro`. The included [`player.stat`](switch/Mega%20Man%20W/player.stat) is a blank starter save with all 54 gameplay counters at zero. The package also includes `cntrl.cnf`, `opt.cnf` and `timetrials.stat`. **If updating, keep your existing copies of these four files** to preserve controls, settings and progress. |
 | [Mega Man Unlimited](https://gamebanana.com/mods/47641) | `/switch/mmu_recomp/game/` | Copy the contents of the Windows game folder, including `MMU.exe`, DLLs and `Assets/` with all eight `.mmu` files. Keep the included `options.xopts`. |
 | [Mega Man Rock N Roll](https://dennisengelhard.com/rock-n-roll/) | `/switch/RockNRoll/` | Copy `data.pck` from the Windows v1.3 download beside `RockNRoll.nro`. |
 | [Rokko Chan](https://king-soukutu.com/flash/rokko.html) | `/switch/Rokko_Chan/` | Put `RokkoChan.swf` beside `RokkoChan.nro`. Inside the same game folder, put `data_enemy.swf`, `data_object.swf`, `data_sound.swf` and `data_system.swf` in `RokkoChan.files/swf/`. Start the game from the collection. |
