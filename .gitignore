@@ -2,6 +2,8 @@
 *.swf
 *.mmu
 *.stat
+!/switch/Mega Man W/player.stat
+!/switch/Mega Man W/timetrials.stat
 *.pck
 *.exe
 *.dll
