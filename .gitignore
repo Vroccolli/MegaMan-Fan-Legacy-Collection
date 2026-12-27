@@ -1,5 +1,10 @@
 *.win
 *.swf
+!/switch/Rokko_Chan/RokkoChan.swf
+!/switch/Rokko_Chan/RokkoChan.files/swf/data_enemy.swf
+!/switch/Rokko_Chan/RokkoChan.files/swf/data_object.swf
+!/switch/Rokko_Chan/RokkoChan.files/swf/data_sound.swf
+!/switch/Rokko_Chan/RokkoChan.files/swf/data_system.swf
 *.mmu
 *.stat
 !/switch/Mega Man W/player.stat
