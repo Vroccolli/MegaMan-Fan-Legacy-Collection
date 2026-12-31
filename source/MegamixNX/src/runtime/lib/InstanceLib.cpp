@@ -54,7 +54,7 @@ GMFN(instance_number) {
     // Classic spawners pass the ID returned by instance_create here.
     // Counting it as an object index would respawn every off-screen enemy
     // on every step, even while the original instance is still alive.
-    if (t >= 100000 && (rt.dw.gen.name == "MMSFR" || rt.dw.gen.name == "MMRF"))
+    if (t >= 100000 && (rt.dw.gen.name == "MMSFR" || rt.dw.gen.name == "MMRF" || rt.dw.gen.name == "SFXMM"))
         return Value(rt.findById(t) ? 1.0 : 0.0);
     if (t == INST_ALL) t = -1;
     else if (t < 0 || static_cast<size_t>(t) >= rt.dw.objects.size()) return Value(0.0);

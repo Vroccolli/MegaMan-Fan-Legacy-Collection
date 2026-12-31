@@ -8,7 +8,7 @@
 #define GOLD 0xff46dfff
 #define CYAN 0xffffe660
 #define PANEL 0xff45270e
-static const char* const titles[N]={"Mega Man W","Mega Man Unlimited","Mega Man Rock Force","Mega Man Super Fighting Robot","Mega Man Rock N Roll","Rokko Chan","Mega Met","MaGMML 1 Remastered","MaGMML 2","MaGMML 3","MaGMML Episode Zero","Make a Good 48 Hour Mega Man Level"};
+static const char* const titles[N]={"Mega Man W","Mega Man Unlimited","Mega Man Rock Force","Mega Man Super Fighting Robot","Mega Man Rock N Roll","Rokko Chan","Mega Met","MaGMML 1 Remastered","MaGMML 2","MaGMML 3","MaGMML Episode Zero","Make a Good 48 Hour Mega Man Level","Street Fighter X Mega Man","Mega Man Literal Force","Mega Man 8 FC"};
 static const char* const labels[]={"Controls","Speed","Where","Audio","Details"};
 static const char* const choices[][9]={
  {"Untested","Working","Jump issue","Shoot issue","Other issue"},

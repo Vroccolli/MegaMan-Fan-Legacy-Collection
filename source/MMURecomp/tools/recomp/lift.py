@@ -315,6 +315,7 @@ class Lifter:
             if p.mnemonic == 'cmp' and len(p.operands) == 2 and p.operands[1].type == X86_OP_IMM:
                 count = (p.operands[1].imm & 0xffffffff) + 1
                 break
+        count = getattr(self, 'table_counts', {}).get(table, count)
         if count is None or count > 1024:
             return None
         out = []
@@ -1468,11 +1469,11 @@ SDL_SHIMMED = {
 }
 
 
-def main():
+def main(use_inventory=True):
     ap = argparse.ArgumentParser()
     ap.add_argument('exe')
     ap.add_argument('out')
-    ap.add_argument('--entries', default=os.path.join(ROOT, 'tools', 'recomp', 'extra_entries.txt'))
+    ap.add_argument('--entries', default=os.path.join(ROOT, 'tools', 'recomp', 'extra_entries.txt') if use_inventory else '')
     ap.add_argument('--only', default='')
     ap.add_argument('--files', type=int, default=48)
     args = ap.parse_args()
@@ -1515,9 +1516,11 @@ def main():
             shims[slot] = (shim[0], shim[1], import_c_name(*shim))
 
     seeds = set()
-    for line in open(os.path.join(ROOT, 'docs', 'function_inventory.txt')):
-        if line.startswith('0x'):
-            seeds.add(int(line.split()[0], 16))
+    if use_inventory:
+        with open(os.path.join(ROOT, 'docs', 'function_inventory.txt')) as inventory:
+            for line in inventory:
+                if line.startswith('0x'):
+                    seeds.add(int(line.split()[0], 16))
     if os.path.exists(args.entries):
         for line in open(args.entries):
             line = line.split('#')[0].strip()
@@ -1554,7 +1557,7 @@ def main():
             slot = i.operands[0].mem.disp & 0xffffffff
             if slot in shims:
                 L.import_thunks[s_] = shims[slot][2]
-    L.noreturn = set()
+    L.noreturn = set(getattr(L, 'exit_functions', ()))
     L.entries = set(seeds)
     L.entries_data_guard = set()
 

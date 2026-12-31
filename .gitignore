@@ -17,3 +17,11 @@
 menu.cfg
 notes.tsv
 *.zip
+/source/FanLauncher/MegaManFanLegacy.nro
+/source/FanLauncher/Rockman8FC.jpg
+/source/FanLauncher/[0-9].png
+/source/FanLauncher/1[01].png
+/switch/Rockman8FC/game/*
+!/switch/Rockman8FC/game/image/
+/switch/Rockman8FC/game/image/*
+!/switch/Rockman8FC/game/image/mm8optxt2.bmp

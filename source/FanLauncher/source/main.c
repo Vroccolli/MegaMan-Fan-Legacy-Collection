@@ -15,7 +15,7 @@ static const char *games[]={
  ROKKO_NRO,
  GM_ROOT "MegaMet/MegaMet.nro", GM_ROOT "MaGMML1R/MaGMML1R.nro",
  GM_ROOT "MaGMML2/MaGMML2.nro", GM_ROOT "MaGMML3/MaGMML3.nro",
- GM_ROOT "MaGMMLEZ/MaGMMLEZ.nro", GM_ROOT "MaG48HMML/MaG48HMML.nro"
+ GM_ROOT "MaGMMLEZ/MaGMMLEZ.nro", GM_ROOT "MaG48HMML/MaG48HMML.nro", GM_ROOT "SFXMM/SFXMM.nro", GM_ROOT "MMForce/MMForce.nro", ROOT "Rockman8FC/Rockman8FC.nro"
 };
 enum {N=sizeof(games)/sizeof(*games)};
 
@@ -68,6 +68,7 @@ static bool valid(const char *path){
 }
 // Prefer the runner next to data.win. Older cards can upgrade one game at a time.
 static const char *runner_path(const char *path){
+ if(!strcmp(path,GM_ROOT "MMForce/MMForce.nro")){ FILE *f=fopen(GM_ROOT "MMForce/data.win","rb"); if(!f)return NULL; fclose(f); }
  if(valid(path))return path;
  if(strncmp(path,GM_ROOT,sizeof(GM_ROOT)-1))return NULL;
  const char *relative=path+sizeof(GM_ROOT)-1;
@@ -144,5 +145,3 @@ int main(void){
 #endif
  framebufferClose(&fb);romfsExit();return 0;
 }
-
-

@@ -418,7 +418,7 @@ int runOnce(int argc, char** argv) {
         };
         if (!opt.mute && !opt.headless && opt.recordAudio.empty()) {
 #ifdef __SWITCH__
-            if ((dw->gen.name == "MMRF" || dw->gen.name == "MMSFR") && classicOut.start(rt->audio.get())) {
+            if ((dw->gen.name == "MMRF" || dw->gen.name == "MMSFR" || dw->gen.name == "SFXMM") && classicOut.start(rt->audio.get())) {
                 fprintf(stderr, "[audio] Classic audout 48000 Hz\n");
                 rt->audioOutput = true;
                 return;

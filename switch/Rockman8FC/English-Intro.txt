@@ -1,0 +1,15 @@
+Rockman 8 FC 3.13b for Switch | Test 04
+
+Opening narration and dialogue translated by Sparkplug. The opening
+caption sheet comes from AntumDeluge's 3.13b package.
+https://www.youtube.com/watch?v=CO4erQwoI7Y
+
+Copy the contents of Rockman8FC_v313b into switch/Rockman8FC/game/
+and keep game/image/mm8optxt2.bmp. Preserve existing settings and saves.
+
+Launch in full application mode and let the opening play without pressing
+buttons. To restore Japanese captions, rename game/image/mm8optxt2.bmp
+to mm8optxt2.bmp.off. The original image.bin is still in place.
+
+This update changes only the opening captions. The title logo, ending,
+controls and game audio are unchanged from Test 03.

@@ -284,8 +284,42 @@ std::string targetSaveDir(const std::string& gameName, bool perProfile) {
     return dir;
 }
 
+// A single-game NRO can bundle instructions for a missing import.
+static bool showSetupScreen() {
+    FILE* file = fopen("romfs:/setup.rgba", "rb");
+    if (!file) return false;
+    constexpr size_t row = 1280 * 4;
+    std::vector<unsigned char> pixels(row * 720);
+    const bool ok = fread(pixels.data(), 1, pixels.size(), file) == pixels.size();
+    fclose(file);
+    if (!ok) return false;
+    Framebuffer fb{};
+    if (R_FAILED(framebufferCreate(&fb, nwindowGetDefault(), 1280, 720, PIXEL_FORMAT_RGBA_8888, 2)))
+        return false;
+    if (R_FAILED(framebufferMakeLinear(&fb))) {
+        framebufferClose(&fb);
+        return false;
+    }
+    PadState pad;
+    padConfigureInput(1, HidNpadStyleSet_NpadStandard);
+    padInitializeDefault(&pad);
+    while (appletMainLoop()) {
+        padUpdate(&pad);
+        if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
+        u32 stride;
+        auto* dst = static_cast<unsigned char*>(framebufferBegin(&fb, &stride));
+        for (size_t y = 0; y < 720; ++y)
+            memcpy(dst + y * stride, pixels.data() + y * row, row);
+        framebufferEnd(&fb);
+    }
+    framebufferClose(&fb);
+    return true;
+}
+
 void targetShowError(const std::string& msg) {
     fprintf(stderr, "%s\n", msg.c_str());
+    if (msg.rfind("No data.win found in sdmc:/switch/MegamixNX/games/SFXMM", 0) == 0 &&
+        showSetupScreen()) return;
     if (!consoleInit(nullptr)) {
         fprintf(stderr, "[switch] text console unavailable for the error screen\n");
         return;

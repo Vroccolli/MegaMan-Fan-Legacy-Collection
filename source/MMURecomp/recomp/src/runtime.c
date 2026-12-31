@@ -145,7 +145,13 @@ RtFn rt_lookup(uint32_t va) {
     return (lo < rt_function_count && rt_functions[lo].va == va) ? rt_functions[lo].fn : NULL;
 }
 
+#ifdef R8_SWITCH
+extern int r8_dispatch(Cpu*, uint32_t);
+#endif
 void rt_call_indirect(Cpu* c, uint32_t target) {
+#ifdef R8_SWITCH
+    if (r8_dispatch(c,target)) return;
+#endif
     if (target >= RT_IMPORT_BASE && target < RT_IMPORT_BASE + rt_import_count * 16u) {
         rt_imports[(target - RT_IMPORT_BASE) / 16u].fn(c);
         return;
@@ -156,7 +162,8 @@ void rt_call_indirect(Cpu* c, uint32_t target) {
         // Record it so tools/recomp/extra_entries.txt can be extended.
         FILE* log = fopen("recomp_missing_entries.txt", "a");
         if (log) { fprintf(log, "0x%x\n", target); fclose(log); }
-        snprintf(msg, sizeof(msg), "indirect call to unknown target 0x%x", target);
+        snprintf(msg, sizeof(msg), "indirect call to unknown target 0x%x (return 0x%x)", target,
+                 c->esp <= RT_GUEST_SIZE - 4 ? rd32(rt_mem + c->esp) : 0);
         rt_fault(target, msg);
         return;
     }
@@ -169,6 +176,9 @@ void rt_call_indirect(Cpu* c, uint32_t target) {
 // resumes right after its C call, i.e. at that exact address, with the guest
 // stack already adjusted, so returning here reproduces the original.
 void rt_jump_indirect(Cpu* c, uint32_t target) {
+#ifdef R8_SWITCH
+    if (r8_dispatch(c,target)) return;
+#endif
     if (target >= RT_IMPORT_BASE && target < RT_IMPORT_BASE + rt_import_count * 16u) {
         rt_imports[(target - RT_IMPORT_BASE) / 16u].fn(c);
         return;
@@ -178,6 +188,10 @@ void rt_jump_indirect(Cpu* c, uint32_t target) {
         fn(c);
         return;
     }
+#ifdef R8_SWITCH
+    if (target >= 0x401000 && target < 0x699000)
+        fprintf(stderr,"unresolved jump %08x esp=%08x\n",target,c->esp);
+#endif
     (void)c; // return-by-jump: nothing to call
 }
 

@@ -20,6 +20,10 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#ifdef R8_SWITCH
+extern "C" uint32_t r8_module(const char*);
+extern "C" uint32_t r8_address(uint32_t,const char*);
+#endif
 namespace {
 
 constexpr uint32_t kErrFileNotFound = 2;
@@ -74,7 +78,11 @@ uint32_t module_base_by_name(const std::string& raw) {
         if (f == name) return rt_modules[i].base;
     }
     if (name == "kernel32.dll") return kKernel32Handle;
+#ifdef R8_SWITCH
+    return r8_module(name.c_str());
+#else
     return 0;
+#endif
 }
 
 // Export lookup in a loaded (lifted) module image.
@@ -194,7 +202,13 @@ K32(GetProcAddress) {
     uint32_t r = 0;
     if (mod == kKernel32Handle) {
         r = name > 0xffff ? rt_shim_address(rt_str(name)) : 0;
-    } else if (mod) {
+    }
+#ifdef R8_SWITCH
+    else if (mod >= 0x71000000 && mod < 0x71010000) {
+        r = name > 0xffff ? r8_address(mod,rt_str(name)) : 0;
+    }
+#endif
+    else if (mod) {
         r = name > 0xffff ? find_export(mod, rt_str(name), 0) : find_export(mod, nullptr, name);
     }
     if (!r) set_error(127);
@@ -224,11 +238,11 @@ K32(GetModuleFileNameW) {
     RET(len, 3);
 }
 K32(GetCommandLineA) {
-    if (!g_cmdline_a) g_cmdline_a = rt_strdup_guest("\"C:\\MMU\\MMU.exe\"");
+    if (!g_cmdline_a) g_cmdline_a = rt_strdup_guest((std::string("\"C:\\MMU\\") + rt_modules[0].file + "\"").c_str());
     RET(g_cmdline_a, 0);
 }
 K32(GetCommandLineW) {
-    if (!g_cmdline_w) g_cmdline_w = guest_wide("\"C:\\MMU\\MMU.exe\"");
+    if (!g_cmdline_w) g_cmdline_w = guest_wide((std::string("\"C:\\MMU\\") + rt_modules[0].file + "\"").c_str());
     RET(g_cmdline_w, 0);
 }
 K32(GetStartupInfoA) {
@@ -344,7 +358,15 @@ K32(InterlockedCompareExchange) {
 }
 K32(WaitForSingleObject) { RET(0, 2); }
 K32(Sleep) { std::this_thread::sleep_for(std::chrono::milliseconds(ARG(0))); RET(0, 1); }
+#ifdef R8_SWITCH
+K32(CreateThread) {
+    rt_crumb("Unavailable worker %08x",ARG(2));
+    set_error(8);
+    RET(0,6);
+}
+#else
 K32(CreateThread) { rt_fault(0, "CreateThread (threads not supported yet)"); }
+#endif
 
 // ---- time
 K32(GetTickCount) {
@@ -527,6 +549,18 @@ K32(GetStdHandle) {
     }
 }
 K32(SetStdHandle) { RET(1, 2); }
+#ifdef R8_SWITCH
+K32(GetFileSize) {
+    FILE* f = file_of(ARG(0));
+    if (!f) { set_error(kErrInvalidHandle); RET(0xffffffffu, 2); }
+    long pos = ftell(f);
+    if (pos < 0 || fseek(f,0,SEEK_END)) RET(0xffffffffu,2);
+    long n=ftell(f);
+    fseek(f,pos,SEEK_SET);
+    if (ARG(1)) rt_wr32(ARG(1),0);
+    RET(n,2);
+}
+#endif
 K32(GetFileType) {
     if (ARG(0) == kStdIn || ARG(0) == kStdOut || ARG(0) == kStdErr) RET(2, 1); // FILE_TYPE_CHAR
     RET(g_files.count(ARG(0)) ? 1 : 0, 1);

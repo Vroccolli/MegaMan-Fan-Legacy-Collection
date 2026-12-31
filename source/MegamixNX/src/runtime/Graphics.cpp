@@ -1867,7 +1867,7 @@ void Graphics::drawRoomPass() {
     // These games keep thousands of tiles outside the axis-aligned camera.
     // Cull before sorting so offscreen pages don't churn the texture cache.
     const auto viewport = currentState();
-    const bool clipTiles = (rt_.dw.gen.name == "MMSFR" || rt_.dw.gen.name == "MMRF" || rt_.dw.gen.name == "MegaMaker") &&
+    const bool clipTiles = (rt_.dw.gen.name == "MMSFR" || rt_.dw.gen.name == "MMRF" || rt_.dw.gen.name == "SFXMM" || rt_.dw.gen.name == "MegaMaker") &&
         !viewport.custom && viewport.pa == 0 && viewport.pw > 0 && viewport.ph > 0;
     for (size_t t = 0; t < rt_.tiles.size(); t++) {
         const auto& tile = rt_.tiles[t];
